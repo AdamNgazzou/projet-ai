@@ -25,7 +25,7 @@
 #
 # - **Dataset:** Individual Household Electric Power Consumption, UCI Machine Learning Repository (id 235),
 #   G. Hebrail & A. Berard, CC BY 4.0: https://archive.ics.uci.edu/dataset/235
-# - **Live app (Hugging Face Spaces):** _<https://huggingface.co/spaces/USERNAME/energy-forecast>_
+# - **Live app (Hugging Face Spaces):** https://huggingface.co/spaces/AdamNgazzou/energy_forecasting
 #
 # **Runs on a CPU** (Colab free tier or a laptop) in about 10–15 minutes. Run all cells from top to bottom.
 #
