@@ -1,6 +1,6 @@
 # Energy Demand Forecasting: ExecPlan
 
-**Status (2026-12-27):** Planned. U0 starting.
+**Status (2026-12-28):** Done locally and merged (PR #1). Waiting on the owner: Hugging Face upload, Colab share, team names.
 
 ## Purpose
 
@@ -109,7 +109,7 @@ Each unit ends with its proof and a local commit. Commits carry no AI co-author 
 ## Idempotence and recovery
 
 - The download is cached in `data/` and skipped if the zip already exists. Notebook cells can be re-run from the top.
-- `hf_space/` is regenerated in full by the notebook, so never hand-edit generated files. Edit the notebook source (`notebooks/energy_forecasting.py`, jupytext percent format) and convert it to `.ipynb`.
+- `hf_space/` is regenerated in full by the notebook, so never hand-edit generated files. Edit the notebook source (`energy_forecasting.py`, jupytext percent format) and convert it to `.ipynb`.
 
 ## Open decisions
 
@@ -118,20 +118,66 @@ Each unit ends with its proof and a local commit. Commits carry no AI co-author 
 
 ## Progress
 
-- [ ] U0 … U10
+- [x] U0: repo, venv, plan, goal (commit 5c62365).
+- [x] U1–U3: data, hourly resampling, EDA, features, time split, unsupervised analysis. 7 feature/leakage tests pass.
+- [x] U4: Task A. SVR best (CV MAE 0.4769, test 0.4201 vs naive 0.5573, −25%). The day-type ablation shows no gain.
+- [x] U5: quantile LightGBM. Test coverage 86.7%, width 1.60 kWh (inside the 85–95% target).
+- [x] U6: Task B. XGBoost macro F1 0.518 vs Dummy 0.241.
+- [x] U7: Task C. KNN MAE 0.158 vs mean 0.199.
+- [x] U8: permutation importance, SHAP beeswarm, 3 waterfall plots, with written interpretations.
+- [x] U9: `hf_space/` generated; 9 app contract tests pass.
+- [x] U10:
+  - The final fresh-kernel run passed in 14.8 min, and its metrics are identical to the previous run (36 lines compared).
+  - A clean venv built only from `hf_space/requirements.txt` + gradio 6.34 served the app over HTTP, and `gradio_client` calls passed.
+  - README, MODEL_CARD.md and presentation notes are written. The code is merged as PR #1; the docs follow in PR #2.
 
-**Resume here:** start U0.
+**Resume here:** nothing left for the agent. The owner should:
+1. fill in the team names
+2. upload `hf_space/` to a Gradio Space and put its link in the notebook header (cell 1)
+3. open the notebook in Colab, run it, and share the view link
 
 ## Surprises and discoveries
 
-(none yet)
+- The network is about 50 KB/s, and the `xgboost` Linux wheel pulls in roughly 300 MB of `nvidia-nccl`. The first install took more than 20 minutes. An interrupted pip left `httpx`/`httpx2` half-written ("Version: None"), so the venv was recreated from the pip cache.
+- `unzip` is not installed. The notebook reads the zip directly with pandas.
+- The first full run took 31 min on 8 cores (too slow for Colab's 2 cores). Per-cell timing (`tools/run_notebook.py`) found three hotspots:
+  - multi-output XGBoost: 446 s, because it grows 24 trees per round; the `multi_output_tree` strategy was no faster
+  - tuning each quantile separately: 336 s
+  - RBF SVC on 26k rows: 447 s
+
+  After the fixes, the run takes 13.5 min.
+- Household hourly consumption is very noisy. All tuned models land within about 10% of each other; the "mean profile" baseline beats "same as yesterday".
 
 ## Decision log
 
 - 2026-12-27: Day-ahead direct multi-output, chosen over recursive one-step. It matches day-ahead production planning, trains fast on CPU, and fits the daily cluster feature naturally.
 - 2026-12-27: Direct zip download with pandas instead of `ucimlrepo`. It uses less memory and is faster, and the source is the same UCI dataset (cited).
 - 2026-12-27: The notebook generates `hf_space/` so that there is one source of truth and pinned versions.
+- 2026-12-28: The quantile models reuse the LightGBM hyperparameters already tuned with TimeSeriesSplit and change only the loss. This cost about 4 points of coverage (91.2% → 86.7%), still within target, and saves about 5 min.
+- 2026-12-28: The SVC is tuned on the last 12 months of training only, documented in the notebook (CV macro F1 fell 0.45 → 0.36; it was not the best model either way).
+- 2026-12-28: The notebook lives at the repo root, so `data/` and `hf_space/` paths are the same locally and on Colab.
 
 ## Outcomes and retrospective
 
-(at close)
+**Shipped:**
+- a notebook covering every common requirement (PDF p.1) and every Project 2 item (p.2)
+- `hf_space/` (a tested Gradio app with pinned requirements)
+- tests, a model card, presentation notes
+
+**Final test scores:**
+
+| Output | Model | Test score | Reference |
+|---|---|---|---|
+| 24h forecast | SVR | MAE 0.420 | naive 0.557 (−25%) |
+| 90% band | LightGBM quantile | coverage 86.7% | target 90% |
+| Hourly levels | XGBoost | macro F1 0.518 | 0.241 |
+| Sub-meters | KNN | MAE 0.158 | 0.199 |
+
+**Not done (needs the owner):**
+- the live HF deploy and its smoke test
+- Colab sharing
+- team names
+
+**Possible follow-ups (not required by the assignment):**
+- tune each quantile, or calibrate the band, to reach 90% coverage
+- try the SVC on the full training set if a faster CPU is available
