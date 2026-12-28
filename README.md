@@ -4,6 +4,9 @@
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/AdamNgazzou/projet-ai/blob/main/energy_forecasting.ipynb)
 [![Dataset: UCI 235](https://img.shields.io/badge/data-UCI%20%23235%20(CC%20BY%204.0)-blue)](https://archive.ics.uci.edu/dataset/235)
 
+[![Watch the 1-minute project video](docs/video-thumbnail.jpg)](docs/energy_forecasting_video.mp4)
+<sub>🎬 **[Watch the 1-minute project video](docs/energy_forecasting_video.mp4)**: data, pipeline, models, results and takeaways, narrated.</sub>
+
 **Machine Learning · Bachelor 3 · Advanced Track, Project 2** (Dr. Asma Mansour, Horizon University)
 **Team:** Adam Ngazzou · Yassine Layouni
 
@@ -102,6 +105,7 @@ flowchart LR
 | `tests/` | Leakage tests for the features, and contract tests for the app (16 tests) |
 | `tools/run_notebook.py` | Runs the notebook cell by cell, with timings |
 | `MODEL_CARD.md` · `docs/presentation-notes.md` | Model card · presentation plan |
+| `docs/energy_forecasting_video.mp4` | 1-minute narrated project video, rebuilt with `tools/make_voice.py` → `video_data.py` → `make_video.py` → `make_audio.py` |
 
 ## Run it yourself
 
