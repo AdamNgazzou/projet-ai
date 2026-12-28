@@ -1,6 +1,6 @@
 # Energy Demand Forecasting: ExecPlan
 
-**Status (2026-12-28):** Done locally and merged (PR #1). Waiting on the owner: Hugging Face upload, Colab share, team names.
+**Status (2026-12-28):** Done locally and merged (PR #1). Waiting on the owner: Hugging Face upload and Colab share.
 
 ## Purpose
 
@@ -113,7 +113,7 @@ Each unit ends with its proof and a local commit. Commits carry no AI co-author 
 
 ## Open decisions
 
-- **Team member names in the notebook header.** Recommendation: leave a placeholder for the user to fill in.
+- ~~Team member names~~ Resolved 2026-12-28: Adam Ngazzou, Yassine Layouni.
 - **HF username / Space name.** The user picks it at upload time. The notebook header carries a placeholder link.
 
 ## Progress
@@ -132,9 +132,8 @@ Each unit ends with its proof and a local commit. Commits carry no AI co-author 
   - README, MODEL_CARD.md and presentation notes are written. The code is merged as PR #1; the docs follow in PR #2.
 
 **Resume here:** nothing left for the agent. The owner should:
-1. fill in the team names
-2. upload `hf_space/` to a Gradio Space and put its link in the notebook header (cell 1)
-3. open the notebook in Colab, run it, and share the view link
+1. upload `hf_space/` to a Gradio Space and put its link in the notebook header (cell 1)
+2. open the notebook in Colab, run it, and share the view link
 
 ## Surprises and discoveries
 
@@ -176,7 +175,6 @@ Each unit ends with its proof and a local commit. Commits carry no AI co-author 
 **Not done (needs the owner):**
 - the live HF deploy and its smoke test
 - Colab sharing
-- team names
 
 **Possible follow-ups (not required by the assignment):**
 - tune each quantile, or calibrate the band, to reach 90% coverage

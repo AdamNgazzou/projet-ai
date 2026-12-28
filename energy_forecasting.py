@@ -15,7 +15,7 @@
 #
 # **Machine Learning · Bachelor 3 · Advanced Track, Project 2** (Dr. Asma Mansour, Horizon University)
 #
-# **Team:** _<names here>_
+# **Team:** Adam Ngazzou, Yassine Layouni
 #
 # **Short description.** We forecast the electricity consumption of one household for the next 24 hours
 # (day-ahead, to help plan production), with a 90% uncertainty band. We also classify each hour's
