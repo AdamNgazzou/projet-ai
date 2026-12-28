@@ -1,5 +1,7 @@
 # Model card: Household day-ahead electricity forecast
 
+**Authors:** Adam Ngazzou, Yassine Layouni (Bachelor 3, Horizon University)
+
 ## Purpose
 This model forecasts the electricity consumption of one household for each hour of the next day, with a 90% uncertainty band. It also predicts each hour's level (Low / Medium / High / Peak) and the split between the three sub-meters.
 
